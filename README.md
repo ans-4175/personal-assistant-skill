@@ -34,6 +34,28 @@ Talk to it like a person:
 
 It will tell you honestly when your day doesn't fit your list, show you exactly what spills over, and let you decide what moves. It never quietly drops your stuff.
 
+## Connect your stuff (optional, whenever you're ready)
+
+The assistant works fine with nothing attached. But when you want it reading and writing your real calendars and inboxes, just tell your agent:
+
+**On a Mac — Apple Reminders, Calendar and Notes.** Paste this:
+
+```text
+Set up the personal-assistant to manage my Apple Reminders, Calendar and Notes — guide me through the macOS permission prompts.
+```
+
+macOS will pop up an "allow access" dialog once per app. Click Allow, and the assistant can read your lists and propose changes from then on. No installs — it's built into macOS.
+
+**Living in Gmail, Google Calendar or Drive?** That's [Sela](https://github.com/ans-4175/sela), an optional companion tool. Paste this:
+
+```text
+Install Sela from https://github.com/ans-4175/sela and connect my Google account so the personal-assistant can read my Gmail and Calendar.
+```
+
+You'll sign in to Google once (standard OAuth), choose what to allow, and done — the assistant can triage your inbox and brief you on your calendar. Anything it sends or changes still goes through a proposal first.
+
+Not on a Mac, or skipping both? Everything above keeps working — paste context, get plans. The assistant always says clearly which sources it can't reach instead of guessing.
+
 ## The deal it makes with you
 
 - **It asks before it acts.** Changing calendars, sending email, moving your stuff — always a proposal first, always your yes.
