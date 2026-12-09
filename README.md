@@ -30,8 +30,6 @@ On macOS, built-in `osascript` can connect to Reminders, Calendar and Notes with
 
 ## Install
 
-> The GitHub repository and curl command below are placeholders until published.
-
 ```bash
 git clone https://github.com/ans-4175/personal-assistant-skill ~/workspaces/personal-assistant-skill
 cd ~/workspaces/personal-assistant-skill
