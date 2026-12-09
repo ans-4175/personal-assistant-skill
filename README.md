@@ -63,31 +63,25 @@ Not on a Mac, or skipping both? Everything above keeps working — paste context
 - **Your data stays yours.** One profile file on your machine. No accounts, no cloud, no telemetry.
 - **It works with nothing attached.** Sources are optional add-ons, never requirements.
 
-## For the technically minded
+## Under the hood
 
-Install without an agent:
+A skill is just a folder of markdown your agent reads — no app, no daemon, no background process. This one ships a handful of files:
 
-```bash
-git clone https://github.com/ans-4175/personal-assistant-skill ~/workspaces/personal-assistant-skill
-cd ~/workspaces/personal-assistant-skill
-./install.sh             # symlinks (edits in the repo apply immediately)
-./install.sh --copy      # independent copies
-./install.sh --uninstall # removes installer-owned targets
-```
+- [SKILL.md](skills/personal-assistant/SKILL.md) — the modes (plan, replan, daily brief, weekly look-ahead, meeting brief, shutdown), a seven-step operating procedure for fitting work into real time, and the boundaries: propose first, act only on approval, verify what was actually written.
+- [frameworks.md](skills/personal-assistant/references/frameworks.md) — planning principles with named research sources (attention residue, planning fallacy, implementation intentions…), a diagnosis table that maps "my days keep overflowing" to the right principle, and the learning loop that turns your corrections into defaults.
+- [scenarios.md](skills/personal-assistant/references/scenarios.md) — concrete decision examples: deadlines vs internal targets, overloaded days, duplicate items, peer reports.
+- [integrations.md](skills/personal-assistant/references/integrations.md) — optional sources, setup, limitations and approval rules.
+- [personal-profile.example.md](skills/personal-assistant/references/personal-profile.example.md) — the template for your private profile. The profile lives on your machine (by default `~/.agents/skills/personal-assistant-profile.md`); it is context for the assistant, never permission by itself.
 
-Or one line, no clone:
+[Knowledge notes](knowledge/) document how human executive assistants actually work — adapted from public EA/PA job descriptions and playbooks, with sources listed in [the clipping](knowledge/ea-pa-research-clipping.md). Background reading, not claims of independent testing.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/ans-4175/personal-assistant-skill/main/install.sh | bash
-```
+**The Apple side — osascript.** On macOS, the skill reaches Reminders, Calendar and Notes through `osascript`, the AppleScript runtime built into the OS. The skill ships no binary: it instructs your agent to run small, auditable AppleScript snippets (they're all in integrations.md), and macOS shows its standard permission dialog once per app. Deny any of it and the skill says so plainly, then keeps working plan-only.
 
-The installer targets `~/.agents/skills`, `~/.claude/skills` and, if set, `$CLAUDE_CONFIG_DIR/skills`. Restart or reload your agent afterwards. The skill is explicit-invocation only by default (`disable-model-invocation: true`); remove that line if you want automatic selection.
+**The Google side — Sela.** [Sela](https://github.com/ans-4175/sela) is a separate open-source CLI that connects to Gmail, Google Calendar, Drive and Contacts using OAuth scopes you choose. The skill never talks to Google directly: it drafts the action, Sela executes only after your approval — so nothing leaves your inbox or calendar without you having seen it first.
 
-**Integrations, all optional.** On macOS, built-in `osascript` connects to Reminders, Calendar and Notes after a one-click permission. [Sela](https://github.com/ans-4175/sela) is an optional bridge to Gmail, Google Calendar, Drive and Contacts; install and configure it separately. Other tools can be bound too — setup, limitations and approval rules in [integrations](skills/personal-assistant/references/integrations.md). If a source is unavailable, the skill says so and keeps working from supplied context.
+That's the whole machine: markdown, one profile file, and your judgment in the loop.
 
-**Under the hood.** Modes, onboarding, workflow and boundaries live in [SKILL.md](skills/personal-assistant/SKILL.md); planning principles and the learning loop in [frameworks.md](skills/personal-assistant/references/frameworks.md); concrete decision examples in [scenarios.md](skills/personal-assistant/references/scenarios.md); the default profile template in [personal-profile.example.md](skills/personal-assistant/references/personal-profile.example.md). The profile default path is `~/.agents/skills/personal-assistant-profile.md`; keep real profiles private and outside this repository.
-
-[Knowledge notes](knowledge/) are adaptations of a synthesis of public EA/PA job descriptions and playbooks; the source list is in [the clipping](knowledge/ea-pa-research-clipping.md). They are background reading, not a claim that each source or integration has been independently tested.
+Removing it later is the same story — ask your agent to run the installer's `--uninstall`.
 
 ## License
 
