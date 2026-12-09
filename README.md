@@ -2,63 +2,70 @@
 
 > *“It's all in my head.”* — a perfectly reliable task manager, until Tuesday
 
-An agent skill that helps you turn a crowded day into a workable plan. It handles personal life and work without assuming either should swallow the other.
+An agent skill that turns your coding agent into a personal assistant: it plans your day around the time you actually have, keeps track of your promises, briefs you before things happen, and gets sharper every time you correct it.
 
-**No integrations required.** Paste your commitments and available time; get a proposal. Connect optional sources only when you choose, and keep control over reads and changes.
+**No setup required to start.** Paste your commitments, get a real plan. Connect your calendars and inboxes later only if you want to.
 
-## What it's for
+## Install: tell your agent
 
-- **Plan and replan** around real capacity, fixed commitments and rest.
-- **Capture and follow up** on next actions, promises and things you're waiting for.
-- **Prepare and review** a daily brief, meeting, shutdown or weekly look-ahead.
+You don't install this — your agent does. Paste this into Claude Code, pi, or any agent that reads skills:
 
 ```text
-/skill:personal-assistant plan my day — I have two hours this morning and a deadline tomorrow
-/skill:personal-assistant help me decide what to defer
-/skill:personal-assistant prepare a meeting brief from the notes I'll paste
+Install the personal-assistant skill from https://github.com/ans-4175/personal-assistant-skill — run its install.sh, then read the skill and start its onboarding so it learns about me.
 ```
 
-## Meet your assistant
+That's the whole install.
 
-On first use it offers a short introduction: preferred name, language and timezone, role and projects, working slots and optional tools. Skip any question or the whole thing. With your consent it saves a private profile outside this repo. Everything else can be learned later, with permission.
+## What happens next
 
-The default profile path is `~/.agents/skills/personal-assistant-profile.md`; you can specify another path. See the [example](skills/personal-assistant/references/personal-profile.example.md). A profile is context, not permission to access a source or make changes.
+Your agent comes back with four short questions: what should it call you, what language and timezone you live in, what you do for work, and when you actually get things done. Answer them, skip them, or come back to them later — the assistant starts being useful immediately either way, and fills in the blanks as it learns you.
 
-## Optional integrations
+Everything it learns goes into one private profile file on your machine. Never in a repo, never in a cloud.
 
-On macOS, built-in `osascript` can connect to Reminders, Calendar and Notes with the required permissions. [Sela](https://github.com/ans-4175/sela) is an optional bridge to Gmail, Google Calendar, Drive and Contacts; install and configure it separately. Other tools can be bound too. See [integrations](skills/personal-assistant/references/integrations.md) for setup, limitations and approval rules. If a source is unavailable, the skill says so and keeps working from supplied context.
+## Ways to use it
 
-## Install
+Talk to it like a person:
+
+- *"I have two free hours and a pile of tasks — make a plan."*
+- *"What am I waiting on, and what did I promise last week?"*
+- *"Brief me before my 3pm call — I'll paste the notes."*
+- *"Everything I postponed this week — deal with it."*
+- *"My morning got eaten. Rework today."*
+
+It will tell you honestly when your day doesn't fit your list, show you exactly what spills over, and let you decide what moves. It never quietly drops your stuff.
+
+## The deal it makes with you
+
+- **It asks before it acts.** Changing calendars, sending email, moving your stuff — always a proposal first, always your yes.
+- **It learns, not lectures.** Every correction trains it; your rhythms become its defaults.
+- **Your data stays yours.** One profile file on your machine. No accounts, no cloud, no telemetry.
+- **It works with nothing attached.** Sources are optional add-ons, never requirements.
+
+## For the technically minded
+
+Install without an agent:
 
 ```bash
 git clone https://github.com/ans-4175/personal-assistant-skill ~/workspaces/personal-assistant-skill
 cd ~/workspaces/personal-assistant-skill
-./install.sh             # symlinks
+./install.sh             # symlinks (edits in the repo apply immediately)
 ./install.sh --copy      # independent copies
 ./install.sh --uninstall # removes installer-owned targets
 ```
 
-After publication, install without a clone:
+Or one line, no clone:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/ans-4175/personal-assistant-skill/main/install.sh | bash
 ```
 
-The installer targets `~/.agents/skills`, `~/.claude/skills` and, if set, `$CLAUDE_CONFIG_DIR/skills`. Restart or reload your agent. The skill is explicit-invocation only by default (`disable-model-invocation: true`); remove that line if you want automatic selection.
+The installer targets `~/.agents/skills`, `~/.claude/skills` and, if set, `$CLAUDE_CONFIG_DIR/skills`. Restart or reload your agent afterwards. The skill is explicit-invocation only by default (`disable-model-invocation: true`); remove that line if you want automatic selection.
 
-## What's inside
+**Integrations, all optional.** On macOS, built-in `osascript` connects to Reminders, Calendar and Notes after a one-click permission. [Sela](https://github.com/ans-4175/sela) is an optional bridge to Gmail, Google Calendar, Drive and Contacts; install and configure it separately. Other tools can be bound too — setup, limitations and approval rules in [integrations](skills/personal-assistant/references/integrations.md). If a source is unavailable, the skill says so and keeps working from supplied context.
 
-```text
-skills/personal-assistant/
-  SKILL.md                          modes, onboarding, workflow and boundaries
-  references/frameworks.md         planning principles and learning loop
-  references/scenarios.md          concrete decision examples
-  references/integrations.md       optional sources and setup
-  references/personal-profile.example.md
-knowledge/                         attributed research notes and concepts
-```
+**Under the hood.** Modes, onboarding, workflow and boundaries live in [SKILL.md](skills/personal-assistant/SKILL.md); planning principles and the learning loop in [frameworks.md](skills/personal-assistant/references/frameworks.md); concrete decision examples in [scenarios.md](skills/personal-assistant/references/scenarios.md); the default profile template in [personal-profile.example.md](skills/personal-assistant/references/personal-profile.example.md). The profile default path is `~/.agents/skills/personal-assistant-profile.md`; keep real profiles private and outside this repository.
 
-Research notes are adaptations of a synthesis of public EA/PA job descriptions and playbooks; the source list is in [the clipping](knowledge/ea-pa-research-clipping.md). They are background reading, not a claim that each source or integration has been independently tested.
+[Knowledge notes](knowledge/) are adaptations of a synthesis of public EA/PA job descriptions and playbooks; the source list is in [the clipping](knowledge/ea-pa-research-clipping.md). They are background reading, not a claim that each source or integration has been independently tested.
 
 ## License
 
